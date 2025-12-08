@@ -285,12 +285,16 @@ unsigned int get_nvme_cmd(unsigned short *qID, unsigned short *cmdSlotTag, unsig
             xil_printf("ByteExpress command detected. Dumping trailing payloads...\r\n");
 #endif
             unsigned int i, num_cmds, data_len = cmdDword[13]; 
-	    num_cmds = (data_len % 64 == 0) ? (data_len / 64) : (data_len / 64 + 1);  
+	        num_cmds = (data_len % 64 == 0) ? (data_len / 64) : (data_len / 64 + 1);  
             for (i = 0; i < num_cmds; i++) {
+                nvmeReg.dword = IO_READ32(NVME_CMD_FIFO_REG_ADDR);
+                if (nvmeReg.cmdValid != 1) {
+                    i--;
+                    continue;
+                }
 #ifdef BYTE_EXPRESS_DEBUG
                 xil_printf("Trailing payload chunk #%2u\r\n", i);
 #endif
-                nvmeReg.dword = IO_READ32(NVME_CMD_FIFO_REG_ADDR);
                 next_addr = NVME_CMD_SRAM_ADDR + ((nvmeReg.cmdSlotTag) * 64);
                 for (idx = 0; idx < 16; idx++) {
                     unsigned int dword = IO_READ32(next_addr + (idx * 4));
