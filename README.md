@@ -1,3 +1,7 @@
+> The extended version of this work is currently under review. Once the review process is completed, we plan to organize and upload the additional code introduced in the extended manuscript. For now, this repository contains only the code from the HotStorage version.
+
+---
+
 # ByteExpress: A High-Performance and Traffic-Efficient Inline Transfer of Small Payloads over NVMe
 
 <!--[![HotStorage 2025](https://img.shields.io/badge/HotStorage'25-Accepted-blue)](https://doi.org/10.1145/3736548.3737837)-->
